@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Suplemento "Acompanhar E-mail" (ArtData) para o Novo Outlook / Outlook na Web.
+     Ao clicar em Enviar, pergunta se o e-mail deve ser acompanhado. Os dados da escolha
+     ficam numa propriedade personalizada do e-mail (cecp-<Id>), lida depois pelo robô
+     acompanhar_emails.py. BASE dos arquivos: https://societarioartdata.github.io/acompanhar-email/ -->
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides/1.0"
+           xsi:type="MailApp">
+  <Id>fd361d84-45de-45b2-8612-daeaeb30792a</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>ArtData Contabil</ProviderName>
+  <DefaultLocale>pt-BR</DefaultLocale>
+  <DisplayName DefaultValue="Acompanhar E-mail"/>
+  <Description DefaultValue="Pergunta ao enviar se o e-mail deve ser acompanhado e, no prazo, cobra a pessoa ou lembra você."/>
+  <IconUrl DefaultValue="https://societarioartdata.github.io/acompanhar-email/assets/icon-64.png"/>
+  <HighResolutionIconUrl DefaultValue="https://societarioartdata.github.io/acompanhar-email/assets/icon-128.png"/>
+  <SupportUrl DefaultValue="https://societarioartdata.github.io/acompanhar-email/"/>
+  <AppDomains>
+    <AppDomain>https://societarioartdata.github.io</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Mailbox"/>
+  </Hosts>
+  <Requirements>
+    <Sets>
+      <Set Name="Mailbox" MinVersion="1.1"/>
+    </Sets>
+  </Requirements>
+  <FormSettings>
+    <Form xsi:type="ItemRead">
+      <DesktopSettings>
+        <SourceLocation DefaultValue="https://societarioartdata.github.io/acompanhar-email/taskpane.html"/>
+        <RequestedHeight>250</RequestedHeight>
+      </DesktopSettings>
+    </Form>
+  </FormSettings>
+  <Permissions>ReadWriteItem</Permissions>
+  <Rule xsi:type="RuleCollection" Mode="Or">
+    <Rule xsi:type="ItemIs" ItemType="Message" FormType="Edit"/>
+  </Rule>
+  <DisableEntityHighlighting>false</DisableEntityHighlighting>
+
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides/1.1" xsi:type="VersionOverridesV1_1">
+      <Requirements>
+        <bt:Sets DefaultMinVersion="1.14">
+          <bt:Set Name="Mailbox"/>
+        </bt:Sets>
+      </Requirements>
+      <Hosts>
+        <Host xsi:type="MailHost">
+          <Runtimes>
+            <!-- Novo Outlook e Web usam o HTML; o Outlook clássico usa o JS (Override). -->
+            <Runtime resid="WebViewRuntime.Url">
+              <Override type="javascript" resid="JSRuntime.Url"/>
+            </Runtime>
+          </Runtimes>
+          <DesktopFormFactor>
+            <FunctionFile resid="WebViewRuntime.Url"/>
+            <ExtensionPoint xsi:type="MessageComposeCommandSurface">
+              <OfficeTab id="TabDefault">
+                <Group id="grpAcompanhar">
+                  <Label resid="Group.Label"/>
+                  <Control xsi:type="Button" id="msgComposeOpenPaneButton">
+                    <Label resid="Button.Label"/>
+                    <Supertip>
+                      <Title resid="Button.Label"/>
+                      <Description resid="Button.Tooltip"/>
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="Icon.16"/>
+                      <bt:Image size="32" resid="Icon.32"/>
+                      <bt:Image size="80" resid="Icon.80"/>
+                    </Icon>
+                    <Action xsi:type="ShowTaskpane">
+                      <SourceLocation resid="Taskpane.Url"/>
+                    </Action>
+                  </Control>
+                </Group>
+              </OfficeTab>
+            </ExtensionPoint>
+            <ExtensionPoint xsi:type="LaunchEvent">
+              <LaunchEvents>
+                <LaunchEvent Type="OnMessageSend" FunctionName="onMessageSendHandler" SendMode="PromptUser"/>
+              </LaunchEvents>
+              <SourceLocation resid="WebViewRuntime.Url"/>
+            </ExtensionPoint>
+          </DesktopFormFactor>
+        </Host>
+      </Hosts>
+      <Resources>
+        <bt:Images>
+          <bt:Image id="Icon.16" DefaultValue="https://societarioartdata.github.io/acompanhar-email/assets/icon-16.png"/>
+          <bt:Image id="Icon.32" DefaultValue="https://societarioartdata.github.io/acompanhar-email/assets/icon-32.png"/>
+          <bt:Image id="Icon.80" DefaultValue="https://societarioartdata.github.io/acompanhar-email/assets/icon-80.png"/>
+        </bt:Images>
+        <bt:Urls>
+          <bt:Url id="Taskpane.Url" DefaultValue="https://societarioartdata.github.io/acompanhar-email/taskpane.html"/>
+          <bt:Url id="WebViewRuntime.Url" DefaultValue="https://societarioartdata.github.io/acompanhar-email/commands.html"/>
+          <bt:Url id="JSRuntime.Url" DefaultValue="https://societarioartdata.github.io/acompanhar-email/launchevent.js"/>
+        </bt:Urls>
+        <bt:ShortStrings>
+          <bt:String id="Group.Label" DefaultValue="ArtData"/>
+          <bt:String id="Button.Label" DefaultValue="Acompanhar"/>
+        </bt:ShortStrings>
+        <bt:LongStrings>
+          <bt:String id="Button.Tooltip" DefaultValue="Escolha se este e-mail deve ser acompanhado (cobrar a pessoa ou lembrar você) e em quanto tempo."/>
+        </bt:LongStrings>
+      </Resources>
+    </VersionOverrides>
+  </VersionOverrides>
+</OfficeApp>

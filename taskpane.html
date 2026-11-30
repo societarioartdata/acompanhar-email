@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acompanhar E-mail</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <style>
+    :root { --amarelo: #F2B705; --cinza: #4D4D4F; --cinza-claro: #87888A; --fundo: #FFFFFF; --borda: #DADADA; --ok: #1E7B34; --erro: #B3261E; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; font-family: "Segoe UI", Arial, sans-serif; color: var(--cinza); background: var(--fundo); font-size: 14px; }
+    h1 { font-size: 18px; margin: 0 0 4px; }
+    .faixa { height: 4px; background: var(--amarelo); margin: -16px -16px 16px; }
+    p.sub { margin: 0 0 16px; color: var(--cinza-claro); font-size: 13px; }
+    fieldset { border: 1px solid var(--borda); border-radius: 8px; padding: 10px 12px; margin: 0 0 14px; }
+    legend { font-weight: 600; padding: 0 4px; }
+    label.opcao { display: flex; gap: 8px; align-items: flex-start; padding: 6px 0; cursor: pointer; }
+    label.opcao small { display: block; color: var(--cinza-claro); }
+    .prazo { display: flex; gap: 8px; }
+    .prazo input { width: 70px; padding: 6px; font-size: 14px; border: 1px solid var(--borda); border-radius: 6px; }
+    .prazo select { flex: 1; padding: 6px; font-size: 14px; border: 1px solid var(--borda); border-radius: 6px; }
+    button { width: 100%; padding: 10px; font-size: 14px; border-radius: 6px; cursor: pointer; margin-top: 8px; border: 1px solid var(--cinza); }
+    button.principal { background: var(--amarelo); border-color: var(--amarelo); color: #1A1A1A; font-weight: 600; }
+    button.secundario { background: #fff; color: var(--cinza); }
+    #status { margin-top: 14px; padding: 10px; border-radius: 6px; display: none; }
+    #status.ok { display: block; background: #E8F5EC; color: var(--ok); }
+    #status.erro { display: block; background: #FCECEA; color: var(--erro); }
+  </style>
+</head>
+<body>
+  <div class="faixa"></div>
+  <h1>Acompanhar este e-mail</h1>
+  <p class="sub">Se ninguém responder até o prazo, o robô faz o que você escolher. Antes de agir, ele confere se já houve resposta.</p>
+
+  <fieldset>
+    <legend>Quando vencer o prazo sem resposta</legend>
+    <label class="opcao"><input type="radio" name="acao" value="cobrar" checked>
+      <span>Cobrar a pessoa<small>Responde no mesmo e-mail com o texto padrão de cobrança.</small></span></label>
+    <label class="opcao"><input type="radio" name="acao" value="lembrar">
+      <span>Só me lembrar<small>Você recebe um lembrete; nada é enviado à pessoa.</small></span></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Daqui a quanto tempo</legend>
+    <div class="prazo">
+      <input id="prazo" type="number" min="1" max="365" value="3" aria-label="Quantidade">
+      <select id="unidade" aria-label="Unidade">
+        <option value="dias_uteis" selected>dias úteis</option>
+        <option value="dias">dias corridos</option>
+        <option value="horas">horas</option>
+      </select>
+    </div>
+  </fieldset>
+
+  <button id="btnAcompanhar" class="principal">Acompanhar</button>
+  <button id="btnDesconsiderar" class="secundario">Desconsiderar (enviar sem acompanhar)</button>
+  <div id="status" role="status"></div>
+
+  <script src="taskpane.js"></script>
+</body>
+</html>
